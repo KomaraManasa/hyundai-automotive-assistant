@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Comparison - Hyundai Automotive Assistant</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    <div class="main-area">
+      <div id="topbar-container"></div>
+      <main class="page-content">
+        <div id="compare-alert" class="alert"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Compare Hyundai Models or Variants</h2>
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+            <button type="button" class="prompt-chip" onclick="applyPreset('Hyundai Alcazar', 'Hyundai Creta', 'models')">Alcazar vs Creta</button>
+            <button type="button" class="prompt-chip" onclick="applyPreset('Alcazar Signature', 'Alcazar Prestige', 'variants')">Alcazar Signature vs Prestige</button>
+            <button type="button" class="prompt-chip" onclick="applyPreset('Hyundai i20', 'Hyundai Aura', 'models')">Hyundai i20 vs Aura</button>
+          </div>
+
+          <form id="compare-form">
+            <div class="grid-3">
+              <div class="form-group">
+                <label for="comparison-type">Comparison Type</label>
+                <select id="comparison-type" class="form-control">
+                  <option value="models">Compare Two Models</option>
+                  <option value="variants">Compare Two Variants</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="vehicle-a">Vehicle / Variant A</label>
+                <input type="text" id="vehicle-a" class="form-control" placeholder="e.g. Hyundai Alcazar" required />
+              </div>
+              <div class="form-group">
+                <label for="vehicle-b">Vehicle / Variant B</label>
+                <input type="text" id="vehicle-b" class="form-control" placeholder="e.g. Hyundai Creta" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="focus-area">Focus Area (Optional)</label>
+              <input
+                type="text"
+                id="focus-area"
+                class="form-control"
+                placeholder="e.g. Safety features, engine performance, family comfort"
+              />
+            </div>
+
+            <button type="submit" id="compare-btn" class="btn btn-primary">Generate Comparison Table</button>
+          </form>
+        </div>
+
+        <div id="compare-result-card" class="card" style="display: none;">
+          <div class="card-header">
+            <h2 class="card-title">Structured Brochure Comparison</h2>
+          </div>
+          <div id="compare-result-body"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/compare.js"></script>
+  <script>initComparePage();</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chat Assistant - Hyundai Automotive Assistant</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    <div class="main-area">
+      <div id="topbar-container"></div>
+      <main class="page-content">
+        <div id="chat-alert" class="alert"></div>
+
+        <div class="chat-container">
+          <div class="chat-toolbar">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <label for="model-filter" style="font-size: 13.5px; font-weight: 600; color: var(--hyundai-navy);">
+                Filter by Model:
+              </label>
+              <select id="model-filter" class="form-control" style="width: auto; padding: 6px 10px;">
+                <option value="">All Uploaded Brochures</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="startNewChat()">+ New Chat</button>
+          </div>
+
+          <div id="chat-messages" class="chat-messages">
+            <div class="chat-bubble assistant">
+              <div class="md-content">
+                <p>Hello! I am your <strong>Hyundai Automotive Assistant</strong>.</p>
+                <p>Ask me anything about your uploaded Hyundai brochures — features, engine specifications, safety, comfort &amp; technology, variants, or model comparisons.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-prompts">
+            <button type="button" class="prompt-chip" onclick="useSamplePrompt('What are the features of Hyundai Alcazar?')">Features of Hyundai Alcazar</button>
+            <button type="button" class="prompt-chip" onclick="useSamplePrompt('Compare Hyundai Alcazar and Hyundai Creta.')">Compare Alcazar &amp; Creta</button>
+            <button type="button" class="prompt-chip" onclick="useSamplePrompt('What are the different variants of Hyundai Alcazar?')">Alcazar Variants</button>
+            <button type="button" class="prompt-chip" onclick="useSamplePrompt('Compare Alcazar Signature and Prestige variants.')">Signature vs Prestige</button>
+            <button type="button" class="prompt-chip" onclick="useSamplePrompt('Explain the engine specifications of Alcazar.')">Alcazar Engine Specs</button>
+            <button type="button" class="prompt-chip" onclick="useSamplePrompt('Which Hyundai vehicle is suitable for a family?')">Best Family Vehicle</button>
+          </div>
+
+          <form id="chat-form" class="chat-input-bar">
+            <input
+              type="text"
+              id="chat-input"
+              class="form-control"
+              placeholder="Ask a question about Hyundai vehicles..."
+              required
+            />
+            <button type="submit" id="send-btn" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/chat.js"></script>
+  <script>initChatPage();</script>
+</body>
+</html>

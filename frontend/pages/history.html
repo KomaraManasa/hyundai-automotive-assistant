@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat History - Hyundai Automotive Assistant</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    <div class="main-area">
+      <div id="topbar-container"></div>
+      <main class="page-content">
+        <div id="history-alert" class="alert"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Saved Conversations</h2>
+            <a href="chat.html" class="btn btn-primary btn-sm">+ New Conversation</a>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Topic / First Question</th>
+                  <th>Messages</th>
+                  <th>Last Updated</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+                <tr><td colspan="4">Loading chat history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="session-preview-card" class="card" style="display: none;">
+          <div class="card-header">
+            <h2 class="card-title" id="preview-title">Conversation Preview</h2>
+          </div>
+          <div id="preview-messages" class="chat-messages" style="max-height: 450px; border-radius: 8px; border: 1px solid var(--border-color);"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/history.js"></script>
+  <script>initHistoryPage();</script>
+</body>
+</html>

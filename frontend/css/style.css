@@ -1,0 +1,709 @@
+:root {
+  --hyundai-navy: #002c5f;
+  --hyundai-navy-dark: #001c3d;
+  --hyundai-blue: #0066b3;
+  --hyundai-sky: #00aad2;
+  --hyundai-light: #e8f1fa;
+  --bg-page: #f4f7fb;
+  --bg-card: #ffffff;
+  --text-main: #1b263b;
+  --text-muted: #5c6b82;
+  --border-color: #dce4f0;
+  --success-bg: #e6f6ec;
+  --success-text: #146c3a;
+  --warning-bg: #fff5e0;
+  --warning-text: #9a6200;
+  --info-bg: #e4f2fe;
+  --info-text: #0b5cab;
+  --danger-bg: #fdeaea;
+  --danger-text: #b42318;
+  --shadow-sm: 0 2px 8px rgba(0, 44, 95, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 44, 95, 0.1);
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+a {
+  color: var(--hyundai-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ==================== AUTH PAGES ==================== */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, var(--hyundai-navy-dark) 0%, var(--hyundai-navy) 55%, var(--hyundai-blue) 100%);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 36px 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--hyundai-navy);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.auth-brand h1 {
+  font-size: 22px;
+  color: var(--hyundai-navy);
+  margin-bottom: 4px;
+}
+
+.auth-brand p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ==================== FORMS & BUTTONS ==================== */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--hyundai-navy);
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14.5px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--text-main);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--hyundai-blue);
+  box-shadow: 0 0 0 3px rgba(0, 102, 179, 0.14);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s, opacity 0.2s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--hyundai-navy);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--hyundai-blue);
+}
+
+.btn-secondary {
+  background-color: var(--hyundai-light);
+  color: var(--hyundai-navy);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #d6e6f7;
+}
+
+.btn-danger {
+  background-color: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #fad2d2;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ==================== ALERTS ==================== */
+.alert {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  display: none;
+}
+
+.alert.show {
+  display: block;
+}
+
+.alert-error {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid #f5c2c0;
+}
+
+.alert-success {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid #b7e4c7;
+}
+
+.alert-info {
+  background: var(--info-bg);
+  color: var(--info-text);
+  border: 1px solid #b6dcfe;
+}
+
+/* ==================== APP SHELL (SIDEBAR + MAIN) ==================== */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 255px;
+  background: var(--hyundai-navy-dark);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  transition: transform 0.25s ease;
+}
+
+.sidebar-header {
+  padding: 22px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--hyundai-sky);
+  color: var(--hyundai-navy-dark);
+  font-weight: 800;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sidebar-subtitle {
+  font-size: 11.5px;
+  color: #a9c3e2;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 14px 12px;
+  overflow-y: auto;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  color: #d6e3f3;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background: var(--hyundai-blue);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  padding: 16px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.user-mini {
+  font-size: 13px;
+  margin-bottom: 10px;
+  color: #cfe0f5;
+}
+
+.user-mini strong {
+  display: block;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.main-area {
+  flex: 1;
+  margin-left: 255px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-toggle {
+  display: none;
+  background: var(--hyundai-light);
+  color: var(--hyundai-navy);
+  border: none;
+  border-radius: 6px;
+  padding: 7px 11px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.page-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--hyundai-navy);
+}
+
+.page-content {
+  padding: 26px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ==================== CARDS & GRIDS ==================== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 22px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--hyundai-navy);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--hyundai-blue);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--hyundai-navy);
+  margin-top: 4px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* ==================== TABLES & STATUS BADGES ==================== */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+table.data-table th,
+table.data-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+table.data-table th {
+  background: #f8fafd;
+  color: var(--hyundai-navy);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+table.data-table tr:hover td {
+  background: #f9fbff;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-Uploaded {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.status-Processing {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.status-Completed {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status-Failed {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+/* ==================== CHAT INTERFACE ==================== */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 150px);
+  min-height: 500px;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.chat-toolbar {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-color);
+  background: #f8fafd;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #f9fbfe;
+}
+
+.chat-bubble {
+  max-width: 82%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  background: var(--hyundai-navy);
+  color: #ffffff;
+  border-bottom-right-radius: 3px;
+}
+
+.chat-bubble.assistant {
+  align-self: flex-start;
+  background: #ffffff;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-bottom-left-radius: 3px;
+  box-shadow: var(--shadow-sm);
+}
+
+.citations-box {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-color);
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.citation-chip {
+  display: inline-block;
+  background: var(--hyundai-light);
+  color: var(--hyundai-navy);
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin: 4px 6px 0 0;
+  font-weight: 600;
+}
+
+.chat-prompts {
+  padding: 10px 18px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  background: #ffffff;
+}
+
+.prompt-chip {
+  white-space: nowrap;
+  border: 1px solid var(--border-color);
+  background: #f4f8fd;
+  color: var(--hyundai-navy);
+  border-radius: 18px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.prompt-chip:hover {
+  background: var(--hyundai-light);
+  border-color: var(--hyundai-blue);
+}
+
+.chat-input-bar {
+  padding: 14px 18px;
+  border-top: 1px solid var(--border-color);
+  background: #ffffff;
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input-bar input {
+  flex: 1;
+}
+
+/* ==================== MARKDOWN RENDERING ==================== */
+.md-content h1,
+.md-content h2,
+.md-content h3 {
+  color: var(--hyundai-navy);
+  margin: 12px 0 6px;
+  font-size: 16px;
+}
+
+.md-content p {
+  margin-bottom: 8px;
+}
+
+.md-content ul {
+  margin: 6px 0 10px 20px;
+}
+
+.md-content li {
+  margin-bottom: 4px;
+}
+
+.md-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+
+.md-content th,
+.md-content td {
+  border: 1px solid var(--border-color);
+  padding: 9px 11px;
+  text-align: left;
+}
+
+.md-content th {
+  background: var(--hyundai-navy);
+  color: #ffffff;
+}
+
+.md-content tr:nth-child(even) td {
+  background: #f8fafd;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid rgba(0, 102, 179, 0.25);
+  border-top-color: var(--hyundai-blue);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================== RESPONSIVE (TABLET & MOBILE) ==================== */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 90;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay.show {
+    display: block;
+  }
+
+  .main-area {
+    margin-left: 0;
+  }
+
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .page-content {
+    padding: 16px;
+  }
+
+  .chat-bubble {
+    max-width: 94%;
+  }
+}

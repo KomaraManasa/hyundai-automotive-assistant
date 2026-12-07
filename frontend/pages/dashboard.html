@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Hyundai Automotive Assistant</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    <div class="main-area">
+      <div id="topbar-container"></div>
+      <main class="page-content">
+        <div id="dashboard-alert" class="alert"></div>
+
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Brochures</div>
+            <div class="stat-value" id="stat-total-docs">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Indexed (Completed)</div>
+            <div class="stat-value" id="stat-completed-docs">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">RAG Chunks Indexed</div>
+            <div class="stat-value" id="stat-chunks">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Chat Sessions</div>
+            <div class="stat-value" id="stat-chats">0</div>
+          </div>
+        </section>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Indexed Hyundai Models</h2>
+              <a href="documents.html" class="btn btn-secondary btn-sm">Manage PDFs</a>
+            </div>
+            <div id="models-list">Loading...</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Quick Actions</h2>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <a href="documents.html" class="btn btn-primary">Upload Hyundai PDF Brochure</a>
+              <a href="chat.html" class="btn btn-secondary">Ask AI Automotive Consultant</a>
+              <a href="compare.html" class="btn btn-secondary">Compare Hyundai Models or Variants</a>
+              <a href="recommend.html" class="btn btn-secondary">Get Personalized Recommendation</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Uploaded Brochures</h2>
+            <a href="documents.html" class="btn btn-secondary btn-sm">View All</a>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Document Name</th>
+                  <th>Vehicle Model</th>
+                  <th>Status</th>
+                  <th>Upload Date</th>
+                </tr>
+              </thead>
+              <tbody id="recent-docs-body">
+                <tr><td colspan="4">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script>initDashboard();</script>
+</body>
+</html>

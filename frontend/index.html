@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyundai Automotive Assistant</title>
+  <script>
+    const token = localStorage.getItem("hyundai_rag_token");
+    window.location.href = token ? "pages/dashboard.html" : "pages/login.html";
+  </script>
+</head>
+<body>
+  <p>Redirecting to Hyundai Automotive Assistant...</p>
+</body>
+</html>

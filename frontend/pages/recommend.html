@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Recommendation - Hyundai Automotive Assistant</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <div id="sidebar-container"></div>
+    <div class="main-area">
+      <div id="topbar-container"></div>
+      <main class="page-content">
+        <div id="recommend-alert" class="alert"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Tell Us Your Driving Needs</h2>
+          </div>
+          <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+            Our AI consultant will match your preferences strictly against the Hyundai PDF brochures you uploaded.
+          </p>
+
+          <form id="recommend-form">
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="budget">Budget Range</label>
+                <input type="text" id="budget" class="form-control" placeholder="e.g. 12 - 18 Lakhs INR" required />
+              </div>
+
+              <div class="form-group">
+                <label for="passengers">Number of Passengers</label>
+                <input type="number" id="passengers" class="form-control" min="1" max="12" value="5" required />
+              </div>
+
+              <div class="form-group">
+                <label for="fuel-preference">Fuel Preference</label>
+                <select id="fuel-preference" class="form-control" required>
+                  <option value="Petrol">Petrol</option>
+                  <option value="Diesel">Diesel</option>
+                  <option value="Turbo Petrol">Turbo Petrol</option>
+                  <option value="CNG">CNG</option>
+                  <option value="Electric">Electric</option>
+                  <option value="No Preference">No Preference</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="daily-usage">Daily Usage</label>
+                <input
+                  type="text"
+                  id="daily-usage"
+                  class="form-control"
+                  placeholder="e.g. 40 km city commute + weekend highway trips"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="performance">Performance Expectations</label>
+                <input
+                  type="text"
+                  id="performance"
+                  class="form-control"
+                  placeholder="e.g. Smooth automatic, strong highway overtaking"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="safety">Safety Requirements</label>
+                <input
+                  type="text"
+                  id="safety"
+                  class="form-control"
+                  placeholder="e.g. 6 airbags, ESC, ADAS, 360-degree camera"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="comfort-tech">Comfort &amp; Technology Preferences</label>
+              <textarea
+                id="comfort-tech"
+                class="form-control"
+                placeholder="e.g. Panoramic sunroof, ventilated seats, wireless Android Auto/Apple CarPlay, Bose audio"
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" id="recommend-btn" class="btn btn-primary">
+              Get Personalized Recommendation
+            </button>
+          </form>
+        </div>
+
+        <div id="recommend-result-card" class="card" style="display: none;">
+          <div class="card-header">
+            <h2 class="card-title">Recommended Hyundai Vehicle(s)</h2>
+          </div>
+          <div id="recommend-result-body"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/recommend.js"></script>
+  <script>initRecommendPage();</script>
+</body>
+</html>

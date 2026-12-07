@@ -1,0 +1,27 @@
+# Environment variables (NEVER commit secrets or API keys)
+.env
+backend/.env
+
+# Python virtual environment & caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Uploaded PDFs and local vector store
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/vector_store/*
+!backend/vector_store/.gitkeep
+
+# Local SQLite fallback if used
+*.db
+*.sqlite3
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
