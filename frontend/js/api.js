@@ -1,6 +1,8 @@
-// API base URL detection: works both when served by FastAPI (:8000) or Live Server (:5500)
-const API_BASE =
-  window.location.port === "8000" ? "" : "http://127.0.0.1:8000";
+// API base URL detection: use same origin on FastAPI (:8000) & cloud deploys (Render),
+// and point to local FastAPI when opened via Live Server (:5500) or file://
+const isLocalStaticPreview =
+  window.location.protocol === "file:" || window.location.port === "5500";
+const API_BASE = isLocalStaticPreview ? "http://127.0.0.1:8000" : "";
 
 const TOKEN_KEY = "hyundai_rag_token";
 const USER_KEY = "hyundai_rag_user";
