@@ -3,36 +3,56 @@ import threading
 from pathlib import Path
 import numpy as np
 import faiss
-from sentence_transformers import SentenceTransformer
+from google import genai
 
 from app.config import settings
 
 
 class FaissVectorStore:
-    """Thread-safe FAISS vector store persisted on disk with chunk metadata."""
+    """Thread-safe FAISS vector store persisted on disk using Gemini embeddings."""
 
     def __init__(self, store_dir: Path, model_name: str):
         self.store_dir = store_dir
         self.index_path = store_dir / "index.faiss"
         self.meta_path = store_dir / "metadata.json"
-        self.model_name = model_name
+        # Ensure lightweight cloud embedding model even if env still has legacy local model name
+        self.model_name = (
+            model_name if model_name.startswith("gemini-") else "gemini-embedding-001"
+        )
 
         self._lock = threading.Lock()
-        self._embedder: SentenceTransformer | None = None
+        self._client: genai.Client | None = None
         self._index: faiss.IndexFlatIP | None = None
         self._metadata: list[dict] = []
 
         self._load_from_disk()
 
-    def _get_embedder(self) -> SentenceTransformer:
-        if self._embedder is None:
-            self._embedder = SentenceTransformer(self.model_name)
-        return self._embedder
+    def _get_client(self) -> genai.Client:
+        if self._client is None:
+            if not settings.GEMINI_API_KEY:
+                raise RuntimeError("GEMINI_API_KEY is required for generating vector embeddings.")
+            self._client = genai.Client(api_key=settings.GEMINI_API_KEY)
+        return self._client
 
     def _embed_texts(self, texts: list[str]) -> np.ndarray:
-        embedder = self._get_embedder()
-        vectors = embedder.encode(texts, convert_to_numpy=True, normalize_embeddings=True)
-        return np.asarray(vectors, dtype="float32")
+        client = self._get_client()
+        all_vectors: list[list[float]] = []
+
+        # Batch requests cleanly for multi-page brochures
+        batch_size = 32
+        for i in range(0, len(texts), batch_size):
+            batch = texts[i : i + batch_size]
+            response = client.models.embed_content(
+                model=self.model_name,
+                contents=batch,
+            )
+            for emb in response.embeddings:
+                all_vectors.append(emb.values)
+
+        arr = np.asarray(all_vectors, dtype="float32")
+        norms = np.linalg.norm(arr, axis=1, keepdims=True)
+        norms[norms == 0] = 1.0
+        return arr / norms
 
     def _load_from_disk(self) -> None:
         if self.index_path.exists() and self.meta_path.exists():
@@ -66,8 +86,14 @@ class FaissVectorStore:
         dim = vectors.shape[1]
 
         with self._lock:
-            if self._index is None:
-                self._index = faiss.IndexFlatIP(dim)
+            if self._index is None or self._index.d != dim:
+                if self._metadata and self._index is not None and self._index.d != dim:
+                    # Rebuild existing chunks with new embedding dimension
+                    old_vecs = self._embed_texts([c["text"] for c in self._metadata])
+                    self._index = faiss.IndexFlatIP(dim)
+                    self._index.add(old_vecs)
+                else:
+                    self._index = faiss.IndexFlatIP(dim)
             self._index.add(vectors)
             self._metadata.extend(chunks)
             self._save_to_disk()
@@ -108,6 +134,8 @@ class FaissVectorStore:
             total_items = len(self._metadata)
             fetch_k = min(total_items, max(top_k * 6, 30))
             query_vec = self._embed_texts([query])
+            if query_vec.shape[1] != self._index.d:
+                return []
             scores, indices = self._index.search(query_vec, fetch_k)
 
             results: list[dict] = []

@@ -7,7 +7,7 @@ A complete, beginner-friendly, full-stack **AI-Powered Hyundai Automotive Assist
 ## Features
 
 - **Secure Authentication:** Registration & login with `bcrypt` password hashing and JWT bearer tokens.
-- **Document Management (RAG Pipeline):** Upload Hyundai PDF brochures, automatically extract text page-by-page with `PyPDF`, split with `LangChain`, embed with `SentenceTransformers` (`all-MiniLM-L6-v2`), and store vectors in `FAISS` with real-time status (`Uploaded`, `Processing`, `Completed`, `Failed`).
+- **Document Management (RAG Pipeline):** Upload Hyundai PDF brochures, automatically extract text page-by-page with `PyPDF`, split with `LangChain`, embed with Google Gemini Embeddings (`gemini-embedding-001`), and store vectors in `FAISS` with real-time status (`Uploaded`, `Processing`, `Completed`, `Failed`).
 - **AI Chat Assistant:** Conversational RAG assistant grounded strictly in uploaded brochures, returning document name & page number citations. Never invents specifications.
 - **Vehicle & Variant Comparison:** Structured side-by-side comparison tables (`Engine`, `Performance`, `Safety`, `Comfort`, `Technology`) for models (e.g., Alcazar vs Creta, i20 vs Aura) and variants (e.g., Alcazar Signature vs Prestige).
 - **Personalized Recommendations:** Evaluates budget, passenger count, fuel preference, daily usage, performance, safety, and comfort/tech against uploaded brochures.
